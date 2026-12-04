@@ -1,0 +1,436 @@
+/* colors and basics */
+/* all page colors live here so they're easy to change */
+:root {
+  --paper: #f3ede0;
+  --ink: #23201a;
+  --ink-soft: #6b6456;
+  --line: #d9cfba;
+  --accent: #c4552d;
+  --card: #fbf7ee;
+}
+
+/* same box-sizing everywhere so padding doesn't break widths */
+* {
+  box-sizing: border-box;
+}
+
+/* body: font, paper background, no horizontal scroll */
+body {
+  margin: 0;
+  font-family: "Vazirmatn", Tahoma, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* main column, centered */
+.page {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 36px 18px 60px;
+}
+
+/* text only for screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* header */
+/* big title with a double rule under it, like a newspaper masthead */
+.masthead {
+  border-bottom: 3px double var(--ink);
+  padding-bottom: 14px;
+  margin-bottom: 24px;
+}
+
+.masthead h1 {
+  margin: 0;
+  font-size: 2.4rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.masthead p {
+  margin: 4px 0 0;
+  color: var(--ink-soft);
+}
+
+/* search form */
+/* input and button side by side in one frame */
+.search {
+  display: flex;
+  border: 2px solid var(--ink);
+  background: var(--card);
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  padding: 12px 14px;
+  font: inherit;
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+
+.search input:focus {
+  outline: none;
+  background: #fff;
+}
+
+.search button {
+  border: 0;
+  border-right: 2px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0 26px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.search button:hover:not(:disabled) {
+  background: var(--accent);
+}
+
+/* disabled while waiting for a response */
+.search button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+/* recent cities */
+/* small buttons that wrap onto the next line when there's no room */
+.recent {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  align-items: center;
+}
+
+.recent span {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.recent button {
+  border: 1px dashed var(--ink-soft);
+  background: transparent;
+  padding: 2px 12px;
+  border-radius: 99px;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.recent button:hover:not(:disabled) {
+  border-style: solid;
+  background: var(--card);
+}
+
+.recent button:disabled {
+  opacity: 0.5;
+}
+
+/* messages */
+/* message bar with a colored edge, the color depends on the type */
+.message {
+  margin-top: 16px;
+  padding: 10px 14px;
+  background: var(--card);
+  border-right: 5px solid var(--ink-soft);
+}
+
+.message.error {
+  border-right-color: var(--accent);
+  color: #8a2d10;
+}
+
+.message.info {
+  border-right-color: #3d7a8a;
+}
+
+/* search results list */
+.results {
+  margin-top: 20px;
+}
+
+.results h2 {
+  font-size: 1rem;
+  margin: 0 0 8px;
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+
+.results ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+/* each result is a full-width button */
+.results li button {
+  width: 100%;
+  text-align: right;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 6px;
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.results li button:hover {
+  background: var(--card);
+}
+
+.results li small {
+  color: var(--ink-soft);
+}
+
+/* toolbar and unit button */
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin: 26px 0 8px;
+}
+
+.unit-btn {
+  border: 2px solid var(--ink);
+  background: transparent;
+  font: inherit;
+  font-weight: 600;
+  padding: 2px 16px;
+  cursor: pointer;
+  direction: ltr;
+}
+
+.unit-btn:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* main card */
+/* current weather card, day or night class sets its colors */
+.current {
+  position: relative;
+  padding: 26px 26px 20px;
+  border: 2px solid var(--ink);
+  color: var(--text-on-card);
+  transition: background 0.4s;
+}
+
+/* day: light sky with a warm glow in the corner */
+.current.day {
+  --text-on-card: #23201a;
+  --stat-line: rgba(35, 32, 26, 0.25);
+  background:
+    radial-gradient(circle at 12% 0%, #ffe9a8 0, rgba(255, 233, 168, 0) 45%),
+    linear-gradient(180deg, #cfe6f2, #f1f6f4);
+}
+
+/* night: dark blue with a few small stars made from gradients */
+.current.night {
+  --text-on-card: #f2efe6;
+  --stat-line: rgba(242, 239, 230, 0.3);
+  background:
+    radial-gradient(circle at 85% 20%, #fff 0, #fff 1px, transparent 2px),
+    radial-gradient(circle at 60% 12%, #fff 0, #fff 1px, transparent 2px),
+    radial-gradient(circle at 35% 30%, #fff 0, #fff 1px, transparent 2px),
+    radial-gradient(circle at 92% 55%, #fff 0, #fff 1px, transparent 2px),
+    linear-gradient(180deg, #121a3a, #2a2f5c);
+}
+
+/* top of the card: city on one side, icon on the other */
+.current-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.current-top h2 {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+
+.place-sub {
+  margin: 0;
+  opacity: 0.75;
+  font-size: 0.95rem;
+}
+
+.current-icon {
+  font-size: 3.4rem;
+  line-height: 1;
+}
+
+/* big temperature and the description */
+.current-main {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin: 10px 0 18px;
+}
+
+.big-temp {
+  font-size: 5rem;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.desc {
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+/* three stats at the bottom of the card */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--stat-line);
+}
+
+.stats div {
+  min-width: 0;
+}
+
+.stats dt {
+  font-size: 0.82rem;
+  opacity: 0.75;
+}
+
+.stats dd {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+/* stale data badge on the card edge */
+.stale-badge {
+  position: absolute;
+  top: -2px;
+  left: 14px;
+  transform: translateY(-50%);
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.8rem;
+  padding: 1px 12px;
+}
+
+/* 7-day forecast */
+.forecast-title {
+  margin: 30px 0 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 6px;
+}
+
+/* seven equal columns in one row */
+.forecast {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.forecast li {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 12px 6px;
+  text-align: center;
+}
+
+.forecast .day-name {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.forecast .f-icon {
+  font-size: 1.9rem;
+  margin: 4px 0;
+}
+
+.forecast .f-desc {
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+  min-height: 1.5em;
+}
+
+.forecast .hi {
+  font-weight: 800;
+}
+
+.forecast .lo {
+  color: var(--ink-soft);
+}
+
+.forecast .rain {
+  margin-top: 4px;
+  font-size: 0.78rem;
+  color: #3d7a8a;
+}
+
+/* mobile */
+/* under 600px the cards stack and each one becomes a horizontal row, so there's no side scrolling */
+@media (max-width: 600px) {
+  .masthead h1 {
+    font-size: 1.9rem;
+  }
+
+  .big-temp {
+    font-size: 4rem;
+  }
+
+  .forecast {
+    grid-template-columns: 1fr;
+  }
+
+  .forecast li {
+    display: grid;
+    grid-template-columns: 4.5em 2.2em 1fr auto;
+    align-items: center;
+    gap: 8px;
+    text-align: right;
+    padding: 8px 12px;
+  }
+
+  .forecast .f-icon {
+    margin: 0;
+    font-size: 1.5rem;
+  }
+
+  .forecast .f-desc {
+    min-height: 0;
+  }
+
+  .forecast .rain {
+    margin: 0;
+  }
+
+  .stats {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}

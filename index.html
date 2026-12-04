@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>هوای شهر من</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+
+    <header class="masthead">
+      <h1>هوای شهر من</h1>
+      <p>اسم یه شهر بنویس، هوای همین الانش و هفت روز آینده رو ببین.</p>
+    </header>
+
+    <!-- search form -->
+    <form id="search-form" class="search" novalidate>
+      <label class="sr-only" for="city-input">نام شهر</label>
+      <input id="city-input" type="text" placeholder="مثلاً تبریز یا Tabriz" autocomplete="off">
+      <button id="search-btn" type="submit">جستجو</button>
+    </form>
+
+    <!-- last five cities -->
+    <div id="recent" class="recent" hidden></div>
+
+    <!-- messages (errors, info, cache notes) -->
+    <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+
+    <!-- list of results when there is more than one city -->
+    <section id="results" class="results" hidden>
+      <h2>کدام یکی؟</h2>
+      <ul id="results-list"></ul>
+    </section>
+
+    <!-- current weather card and the 7-day forecast -->
+    <section id="weather" hidden>
+      <div class="toolbar">
+        <button id="unit-btn" type="button" class="unit-btn" aria-label="تغییر یکای دما">°C</button>
+      </div>
+
+      <article id="current-card" class="current day">
+        <span id="stale-badge" class="stale-badge" hidden>داده‌ی قدیمی</span>
+        <div class="current-top">
+          <div>
+            <h2 id="place-name"></h2>
+            <p id="place-country" class="place-sub"></p>
+          </div>
+          <div id="current-icon" class="current-icon" aria-hidden="true"></div>
+        </div>
+
+        <div class="current-main">
+          <div id="current-temp" class="big-temp"></div>
+          <div id="current-desc" class="desc"></div>
+        </div>
+
+        <dl class="stats">
+          <div><dt>دمای احساسی</dt><dd id="stat-feels"></dd></div>
+          <div><dt>رطوبت</dt><dd id="stat-humidity"></dd></div>
+          <div><dt>سرعت باد</dt><dd id="stat-wind"></dd></div>
+        </dl>
+      </article>
+
+      <h3 class="forecast-title">پیش‌بینی هفت روز آینده</h3>
+      <ol id="forecast" class="forecast"></ol>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
